@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pink</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: url("./pink.jpeg") no-repeat center/cover;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(255, 143, 171, 0.25);
+        }
+
+        .circle {
+            position: absolute;
+            top: 24%;
+            left: 28%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.2);
+
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow:
+                0 0 50px rgba(255, 143, 171, 0.35),
+                inset 0 0 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .clock {
+            font-size: 64px;
+            color: #ff8fab;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(255, 143, 171, 0.6);
+        }
+
+        .music-player {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            width: 260px;
+            padding: 18px;
+
+            border-radius: 25px;
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .music-player:hover {
+            transform: scale(1.03);
+        }
+
+        .cover {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 5px 15px rgba(255, 143, 171, 0.4);
+        }
+
+        .song {
+            color: #ff8fab;
+            margin: 12px 0;
+            font-weight: 500;
+        }
+
+        .controls button {
+            border: none;
+            background: linear-gradient(135deg, #ff8fab, #ff6f91);
+            color: white;
+            padding: 10px 14px;
+            margin: 5px;
+            border-radius: 12px;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .controls button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 0 12px rgba(255, 143, 171, 0.6);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff8fab, #ffc2d1);
+            border-radius: 10px;
+        }
+
+        .calendar {
+            position: absolute;
+            right: 80px;
+            top: 80px;
+
+            width: 240px;
+            padding: 12px;
+
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.85);
+
+            box-shadow: 0 10px 30px rgba(255, 143, 171, 0.25);
+        }
+
+        .window-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .close {
+            color: #ff8fab;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .bar-line {
+            flex: 1;
+            height: 6px;
+            background: #bde0fe;
+            border-radius: 5px;
+        }
+
+        .cal-title {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #monthYear {
+            font-size: 18px;
+            color: #ff8fab;
+            font-weight: 600;
+        }
+
+        .days,
+        .dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .dates div {
+            padding: 6px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .dates div:hover {
+            background: #ffe5ec;
+            cursor: pointer;
+        }
+
+        .today {
+            background: #ff8fab;
+            color: white;
+            font-weight: bold;
+        }
+
+        .todo {
+            position: absolute;
+            top: 350px;
+            right: 80px;
+
+            width: 230px;
+            padding: 15px;
+
+            border-radius: 20px;
+        }
+
+        .todo h3 {
+            margin: 0 0 10px;
+            color: #ff8fab;
+        }
+
+        .todo-input {
+            display: flex;
+            gap: 5px;
+        }
+
+        .todo-input input {
+            flex: 1;
+            border: none;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .todo-input button {
+            border: none;
+            background: #ff8fab;
+            color: white;
+            border-radius: 10px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        #taskList li {
+            margin: 6px 0;
+            padding: 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+        }
+
+        .princess {
+            position: absolute;
+            bottom: 0;
+            right: 40px;
+            width: 220px;
+
+            filter: drop-shadow(0 0 20px rgba(255, 143, 171, 0.7));
+
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .particles span {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            box-shadow: 0 0 12px rgba(255, 143, 171, 0.8);
+            background: radial-gradient(circle, #ff8fab, transparent);
+            border-radius: 50%;
+
+            opacity: 0.7;
+
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #ff8fab, transparent);
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+
+            body {
+                overflow-y: auto;
+            }
+
+            .circle {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                margin: 20px auto;
+            }
+
+            .music-player {
+                position: relative;
+                left: auto;
+                bottom: auto;
+                margin: 20px auto;
+            }
+
+            .calendar {
+                position: relative;
+                right: auto;
+                top: auto;
+                margin: 20px auto;
+            }
+
+            .todo {
+                position: relative;
+                right: auto;
+                top: auto;
+                margin: 20px auto;
+            }
+
+            .princess {
+                position: relative;
+                display: block;
+                margin: 20px auto;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            .music-player,
+            .calendar,
+            .todo {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="particles"></div>
+
+    <div class="circle">
+        <div class="clock" id="clock"></div>
+    </div>
+
+    <div class="music-player">
+        <img src="bunny.jpeg" class="cover">
+        <p id="songTitle"></p>
+        <audio id="audio"></audio>
+
+        <div class="controls">
+            <button onclick="prevSong()">⏮</button>
+            <button onclick="toggleMusic()" id="playBtn">▶</button>
+            <button onclick="nextSong()">⏭</button>
+        </div>
+
+        <div class="progress-container" onclick="seek(event)">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+
+    <div class="calendar">
+        <h3 style="color: #ff6f91;">calendar🎀</h3>
+        <hr>
+        <div id="monthYear"></div>
+        <div class="dates" id="dates"></div>
+    </div>
+
+    <div class="todo glass">
+        <h3>To-Do 💗</h3>
+
+        <div class="todo-input">
+            <input type="text" id="taskInput" placeholder="add task...">
+            <button onclick="addTask()">+</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <img src="princess.png" class="princess">
+
+    <script>
+        // ⏰ clock
+        function updateClock() {
+            let d = new Date();
+            let h = d.getHours() % 12 || 12;
+            let m = String(d.getMinutes()).padStart(2, '0');
+            let ampm = d.getHours() >= 12 ? "PM" : "AM";
+            document.getElementById("clock").innerText = h + ":" + m + " " + ampm;
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        // 🎧 music
+        let audio = document.getElementById("audio");
+        let progress = document.getElementById("progress");
+        let playBtn = document.getElementById("playBtn");
+
+        let songs = [
+            { name: "Sapphire", file: "song1.mp3" },
+            { name: "Back to Friends", file: "song2.mp3" },
+            { name: "I Think They Call ThisLove", file: "song3.mp3" },
+            { name: "Bulleya", file: "song4.mp4" },
+            { name: "Finding her", file: "song5.mp4" },
+            { name: "Jo Tum Mere Ho", file: "song6.mp4" },
+            { name: "Tu Chahiye", file: "song7.mp4 " }
+        ];
+
+        let i = 0;
+
+        function load() {
+            audio.src = songs[i].file;
+            document.getElementById("songTitle").innerText = songs[i].name;
+        }
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play()
+                    .then(() => playBtn.innerText = "⏸")
+                    .catch(err => console.log("Play blocked:", err));
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        }
+
+        function nextSong() { i = (i + 1) % songs.length; load(); audio.play(); }
+        function prevSong() { i = (i - 1 + songs.length) % songs.length; load(); audio.play(); }
+        load();
+
+        audio.ontimeupdate = () => {
+            progress.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+        };
+
+        function seek(e) {
+            let w = e.currentTarget.clientWidth;
+            audio.currentTime = (e.offsetX / w) * audio.duration;
+        }
+
+        // 📅 calendar
+        let cd = new Date();
+        function render() {
+            let y = cd.getFullYear(), m = cd.getMonth();
+            let first = new Date(y, m, 1).getDay();
+            let last = new Date(y, m + 1, 0).getDate();
+            let d = document.getElementById("dates");
+            d.innerHTML = "";
+            document.getElementById("monthYear").innerText =
+                cd.toLocaleString("default", { month: "long" }) + " " + y;
+
+            for (let i = 0; i < first; i++) d.innerHTML += "<div></div>";
+
+            for (let i = 1; i <= last; i++) {
+                let t = new Date();
+                let c = i === t.getDate() && m === t.getMonth() ? "today" : "";
+                d.innerHTML += `<div class="${c}">${i}</div>`;
+            }
+        }
+        render();
+
+        // 📝 todo
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function save() { localStorage.setItem("tasks", JSON.stringify(tasks)); draw(); }
+
+        function draw() {
+            let l = document.getElementById("taskList");
+            l.innerHTML = "";
+            tasks.forEach((t, i) => {
+                let li = document.createElement("li");
+                li.innerText = t;
+                li.onclick = () => { tasks.splice(i, 1); save(); }
+                l.appendChild(li);
+            });
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            if (input.value.trim()) {
+                tasks.push(input.value.trim());
+                input.value = "";
+                save();
+            }
+        }
+
+        document.getElementById("taskInput").addEventListener("keypress", e => {
+            if (e.key === "Enter") addTask();
+        });
+
+        draw();
+
+        let container = document.querySelector(".particles");
+
+        for (let i = 0; i < 30; i++) {
+            let dot = document.createElement("span");
+
+            dot.style.left = Math.random() * 100 + "vw";
+            dot.style.animationDuration = (5 + Math.random() * 5) + "s";
+            dot.style.animationDelay = Math.random() * 5 + "s";
+
+            container.appendChild(dot);
+        }
+    </script>
+
+</body>
+
+</html>
